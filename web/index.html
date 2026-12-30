@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>9antra · Migration workbench</title><link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script></head>
+<body>
+<header><div class="brand"><span class="logo">9</span><div><strong>9antra</strong><small>Insurance migration workbench</small></div></div><span class="offline"><i></i> Local workspace</span></header>
+<main>
+<section class="intro"><div><h1>Migration overview</h1><p>Prepare a synthetic insurance dataset, migrate it and inspect the resulting contracts.</p></div><button id="migrate" class="primary">Run migration <span>→</span></button></section>
+<section class="panel setup"><div><h2>Source dataset</h2><p>Demo records only. Generating or importing replaces the source dataset.</p></div><div class="actions"><label>Policies <input id="count" type="number" value="250" min="1" max="10000"></label><label>Seed <input id="seed" type="number" value="2026"></label><button id="generate">Generate</button><button id="import">Import JSON</button><input id="file" type="file" accept=".json,application/json" hidden><a class="button" href="/api/export">Export JSON</a></div></section>
+<div id="message" role="status" aria-live="polite"></div>
+<section class="metrics" id="metrics"></section>
+<section class="panel controls"><div><h2>Migration status</h2><p id="state">Loading...</p></div><div id="checks"></div></section>
+<section class="workspace">
+<div class="panel list"><div class="list-head"><div><h2>Source policies</h2><span id="total" class="subtle"></span></div><input id="search" type="search" placeholder="Policy, holder, product" aria-label="Search policies"></div><div class="table-scroll"><table><thead><tr><th>Policy</th><th>Product</th><th>Annual premium</th></tr></thead><tbody id="policies"></tbody></table></div><div class="pagination"><button id="prev">Previous</button><span id="page"></span><button id="next">Next</button></div></div>
+<div class="panel details" id="details"><h2>Policy details</h2><p class="empty">Select a policy to compare the source and target.</p></div>
+</section>
+<footer>9antra baseline · Snapshot migration with row-count and ledger controls. Not an equivalence proof or production insurance system.</footer>
+</main></body></html>
